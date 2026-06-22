@@ -4,146 +4,51 @@ import {
   Phone, 
   Mail, 
   MapPin, 
-  Calendar, 
-  Clock, 
-  BookOpen, 
   ChevronRight, 
-  Award, 
   CheckCircle, 
   Users, 
   Briefcase, 
-  Shield, 
   HardHat, 
   Zap, 
-  Search, 
   ArrowUpRight, 
   MessageSquare,
   FileText,
   Building,
   Menu,
   X,
-  Sun,
-  Droplet
+  Monitor,
+  Calculator,
+  Shield,
+  Clock
 } from 'lucide-react';
 
 /* ==========================================================================
-   DATA STRUCTURES - ADAPTED TO CAMEROONIAN & AFRICAN CONTEXT
+   SHARED COMPONENTS
    ========================================================================== */
 
-const FORMATIONS_DATA = [
-  {
-    id: 'sage-compta',
-    title: 'SAGE 100 Comptabilité i7 (SYSCOHADA Révisé)',
-    category: 'Logiciels de Gestion',
-    duration: '30 Heures',
-    level: 'Tous niveaux',
-    desc: 'Maîtrisez la comptabilité informatisée sous les règles strictes du SYSCOHADA Révisé applicable en zone CEMAC.',
-    target: 'Comptables, assistants comptables, chefs de service financier au Cameroun.',
-    program: [
-      'Création et configuration du fichier comptable adapté au plan SYSCOHADA Révisé',
-      'Paramétrage des journaux (Achats, Ventes, Caisse, Banque, Opérations Diverses)',
-      'Saisie pratique des écritures et gestion de la TVA camerounaise (19.25%)',
-      'Opérations de rapprochement bancaire et lettrage de comptes tiers',
-      'Génération automatique de la liasse DSF (Déclaration Statistique et Fiscale)'
-    ]
-  },
-  {
-    id: 'sage-paie-cam',
-    title: 'SAGE 100 Paie & RH (Spécificités Cameroun)',
-    category: 'Logiciels de Gestion',
-    duration: '30 Heures',
-    level: 'Intermédiaire',
-    desc: 'Éditez des bulletins de paie 100% conformes au Code du Travail camerounais et à la Loi de Finances en vigueur.',
-    target: 'Responsables RH, gestionnaires de paie, comptables.',
-    program: [
-      'Création des fiches salariés et gestion du fichier personnel',
-      'Paramétrage du barème de l’IRPP camerounais, de la taxe communale (TDL) et du FNE',
-      'Configuration des cotisations sociales CNPS (Plafond de 750 000 FCFA à 8.4% ou 4.2%)',
-      'Gestion des heures supplémentaires, primes imposables et indemnités de transport',
-      'Édition du livre de paie et génération du fichier DIPE (Document Individuel de Cotisation) pour la télé-déclaration'
-    ]
-  },
-  {
-    id: 'fiscalite-cam',
-    title: 'Fiscalité Pratique du Cameroun & Montage de DSF',
-    category: 'Comptabilité / Fiscalité',
-    duration: '40 Heures',
-    level: 'Avancé',
-    desc: 'Maîtrisez les procédures fiscales de la DGI (Direction Générale des Impôts) du Cameroun et sécurisez vos déclarations.',
-    target: 'Comptables fiscaux, directeurs financiers, entrepreneurs en zone CEMAC.',
-    program: [
-      'Analyse de la Loi de Finances du Cameroun (mise à jour annuelle)',
-      'Déclarations mensuelles en ligne (TVA, acompte d’IS à 2.2% ou 5.5%, retenues à la source)',
-      'Calcul des impôts locaux : Patente, Taxe Foncière, Centimes Additionnels Communaux (CAC)',
-      'Procédures de télé-déclaration sur le portail de la DGI Cameroun',
-      'Montage complet de la liasse fiscale DSF (Système Normal SYSCOHADA)'
-    ]
-  },
-  {
-    id: 'sap-fi',
-    title: 'SAP S/4HANA Financial Accounting (FI)',
-    category: 'Logiciels de Gestion',
-    duration: '45 Heures',
-    level: 'Avancé',
-    desc: 'Propulsez votre carrière à l’international et dans les grandes multinationales d’Afrique avec le module financier SAP.',
-    target: 'Cadres financiers, consultants d’entreprise, experts-comptables.',
-    program: [
-      'Architecture ERP SAP et navigation générale',
-      'Comptabilité générale (General Ledger) et structures organisationnelles',
-      'Comptabilité fournisseurs (AP) et clients (AR) sur SAP S/4HANA',
-      'Comptabilité des immobilisations (Asset Accounting)',
-      'Étude de cas réel : Clôture mensuelle dans une filiale camerounaise'
-    ]
-  },
-  {
-    id: 'sage-gescom',
-    title: 'SAGE 100 Gestion Commerciale i7',
-    category: 'Logiciels de Gestion',
-    duration: '25 Heures',
-    level: 'Tous niveaux',
-    desc: 'Gérez efficacement vos stocks, vos achats de marchandises et vos facturations clients.',
-    target: 'Commerciaux, gestionnaires de stocks à Douala/Yaoundé, facturiers.',
-    program: [
-      'Création des articles, familles d’articles et gestion des dépôts physiques',
-      'Traitement complet du cycle de vente (Devis, Bons de commande, BL, Factures)',
-      'Gestion des approvisionnements (Bons de réception fournisseurs, suivi des coûts d’importation)',
-      'Suivi des inventaires physiques et gestion des écarts',
-      'Analyse des ventes et calcul des marges bénéficiaires'
-    ]
-  },
-  {
-    id: 'grh-afrique',
-    title: 'Gestion des RH & Droit du Travail Camerounais',
-    category: 'Ressources Humaines',
-    duration: '30 Heures',
-    level: 'Tous niveaux',
-    desc: 'Apprenez à gérer les contrats de travail locaux et à prévenir les risques juridiques professionnels.',
-    target: 'Chefs d’entreprise, DRH, juristes d’entreprise.',
-    program: [
-      'Règles de rédaction des contrats (CDI, CDD, Essai, Intérim au Cameroun)',
-      'Rapports avec l’Inspection du Travail et procédures de licenciement',
-      'Calcul des droits de fin de carrière, indemnités de licenciement et préavis',
-      'Gestion du climat social et relations avec les délégués du personnel',
-      'Application de la Convention Collective Nationale du secteur (BTP, Commerce, etc.)'
-    ]
-  },
-  {
-    id: 'excel-avance',
-    title: 'Excel Avancé pour Analystes & Décideurs',
-    category: 'Bureautique',
-    duration: '20 Heures',
-    level: 'Intermédiaire',
-    desc: 'Créez des outils d’aide à la décision et automatisez vos rapports mensuels.',
-    target: 'Contrôleurs de gestion, directeurs, chargés d’études.',
-    program: [
-      'Formules matricielles complexes et imbriquées',
-      'Croisement et consolidation de bases de données (RECHERCHEX, INDEX, EQUIV)',
-      'Tableaux Croisés Dynamiques (TCD) professionnels et graphiques avancés',
-      'Création de tableaux de bord financiers interactifs',
-      'Initiation aux Macros et à l’automatisation de base'
-    ]
-  }
-];
+function SiteLogo({ variant = 'default' }) {
+  const isLight = variant === 'light';
+  const isFooter = variant === 'footer';
+  return (
+    <>
+      <img
+        src="/logo.png"
+        alt="Logo PWP & RH"
+        className={`logo-img${isFooter ? ' logo-img--footer' : ''}`}
+      />
+      <div className="logo-text">
+        <span className={`logo-title${isLight || isFooter ? ' logo-title--light' : ''}`}>PWP & RH</span>
+        <span className={`logo-subtitle${isLight || isFooter ? ' logo-subtitle--light' : ''}`}>
+          Paul World Placement & Ressources Humaines
+        </span>
+      </div>
+    </>
+  );
+}
+
+/* ==========================================================================
+   DATA STRUCTURES
+   ========================================================================== */
 
 const JOBS_DATA = [
   {
@@ -180,62 +85,62 @@ const JOBS_DATA = [
   }
 ];
 
-const TESTIMONIALS_DATA = [
-  {
-    quote: "Le paramétrage spécifique de notre logiciel Sage Paie par les experts de PWP & RH a mis fin à nos erreurs de calcul d'IRPP et de cotisations CNPS. Nos télé-déclarations DIPE se font désormais en 5 minutes.",
-    author: "M. Kamdem Elie",
-    role: "Directeur Général, Établissements Kamdem & Fils (Yaoundé)"
-  },
-  {
-    quote: "Pour nos chantiers immobiliers à Bonapriso et Kotto, PWP & RH nous fournit en moins de 48h des maçons, ferrailleurs et électriciens hautement qualifiés. Leur gestion des contrats d'intérim est irréprochable.",
-    author: "Mme Sandrine Ngo Ndjock",
-    role: "Directrice Technique, CAM-BAT Construction (Douala)"
-  },
-  {
-    quote: "La formation pratique sur la Déclaration Statistique et Fiscale (DSF) SYSCOHADA animée par PWP & RH a permis à nos équipes comptables d'internaliser le montage du bilan annuel. Un excellent retour sur investissement.",
-    author: "M. Ibrahim Bello",
-    role: "Directeur Financier, Société Forestière du Littoral"
-  }
-];
+const IMAGES = {
+  hero: '/images/hero.jpg',
+  btp: '/images/btp.jpg',
+  rh: '/images/rh.jpg',
+  electricite: '/images/electricite.jpg',
+  logiciels: '/images/logiciels.jpg',
+  bureau: '/images/hero.jpg'
+};
 
-const PROJECTS_DATA = [
-  {
-    title: "Résidence Autonome (Bonapriso)",
-    category: "BTP, Électricité & Eau",
-    client: "Promoteur Immobilier VIP",
-    desc: "Gros œuvre R+3, installation d'un système de secours électrique (Panneaux solaires 15kVA + Inverseur de source pour groupe de secours) et forage d'eau avec château d'eau de 3000L.",
-    image: "/service_btp.jpg"
-  },
-  {
-    title: "Déploiement Sage i7 & Fiscalité DGI",
-    category: "Logiciels de gestion",
-    client: "Société des Bois du Cameroun",
-    desc: "Installation réseau, paramétrage comptable et paie multi-sites pour 4 filiales à Douala, Kribi, Yaoundé et Bertoua. Formation de 12 collaborateurs.",
-    image: "/service_it.jpg"
-  },
-  {
-    title: "Mise à Disposition de Personnel (PAK)",
-    category: "Placement RH",
-    client: "Terminal Containers de Kribi",
-    desc: "Sourcing et placement de 45 électriciens industriels, logisticiens et techniciens de maintenance pour le démarrage de la deuxième phase du port de Kribi.",
-    image: "/service_rh.jpg"
-  },
-  {
-    title: "Électrification de Coopérative Agro",
-    category: "Électricité & Énergie",
-    client: "Coopérative Caféière de l'Ouest",
-    desc: "Étude technique et câblage électrique d'une usine de traitement de café à Bafoussam. Installation d'un groupe électrogène de 250kVA et armoire d'inversion automatique.",
-    image: "/hero_pwp.jpg"
-  }
-];
+const TESTIMONIALS_DATA = [];
 
-const GALLERY_DATA = [
-  { image: "/hero_pwp.jpg", category: "Équipe", title: "Notre équipe RH au siège de Douala (Ange Raphael)" },
-  { image: "/service_btp.jpg", category: "Chantiers", title: "Construction résidentielle avec forage intégré à Kotto" },
-  { image: "/service_rh.jpg", category: "Équipe", title: "Entretiens de recrutement pour les métiers portuaires" },
-  { image: "/service_it.jpg", category: "Formations", title: "Session pratique de montage de DSF sur Sage Comptabilité" },
-  { image: "/service_btp.jpg", category: "Chantiers", title: "Pose d'armoires d'inversion Eneo / Groupe" },
-  { image: "/hero_pwp.jpg", category: "Formations", title: "Remise officielle des attestations agréées MINEFOP" }
+const GALLERY_DATA = [];
+
+const HOME_SERVICES = [
+  {
+    icon: Users,
+    title: 'Mise à disposition de personnel',
+    desc: 'Recrutement, contrats, paie, CNPS et DIPE.',
+    image: IMAGES.rh,
+    featured: false
+  },
+  {
+    icon: HardHat,
+    title: 'BTP',
+    desc: 'Construction civile, gros œuvre et travaux publics.',
+    image: IMAGES.btp,
+    featured: false
+  },
+  {
+    icon: Zap,
+    title: 'Électricité & plomberie',
+    desc: 'Installations techniques et mise en conformité.',
+    image: IMAGES.electricite,
+    featured: false
+  },
+  {
+    icon: Calculator,
+    title: 'Comptabilité & fiscalité',
+    desc: 'Tenue comptable, DSF, déclarations DGI et conformité SYSCOHADA.',
+    image: IMAGES.logiciels,
+    featured: false
+  },
+  {
+    icon: Monitor,
+    title: 'Logiciels de gestion',
+    desc: 'Installation et paramétrage Sage, EBP et SAP.',
+    image: IMAGES.logiciels,
+    featured: false
+  },
+  {
+    icon: Briefcase,
+    title: 'Conseil en gestion',
+    desc: 'Organisation, RH et accompagnement des dirigeants.',
+    image: IMAGES.bureau,
+    featured: false
+  }
 ];
 
 /* ==========================================================================
@@ -262,19 +167,15 @@ function App() {
       <header className="site-header">
         <div className="container header-container">
           <div className="logo-wrapper" onClick={() => navigateTo('accueil')} style={{ cursor: 'pointer' }}>
-            <div className="logo-icon">P</div>
-            <div className="logo-text">
-              <span className="logo-title">PWP & RH</span>
-              <span className="logo-subtitle">Cameroun — Douala & Yaoundé</span>
-            </div>
+            <SiteLogo />
           </div>
 
           {/* Desktop Navigation */}
           <nav className="desktop-nav">
             <ul className="nav-menu">
+              <li className={`nav-link ${activePage === 'accueil' ? 'active' : ''}`} onClick={() => navigateTo('accueil')}>Accueil</li>
               <li className={`nav-link ${activePage === 'a-propos' ? 'active' : ''}`} onClick={() => navigateTo('a-propos')}>À Propos</li>
               <li className={`nav-link ${activePage === 'services' ? 'active' : ''}`} onClick={() => navigateTo('services')}>Nos Services</li>
-              <li className={`nav-link ${activePage === 'formations' ? 'active' : ''}`} onClick={() => navigateTo('formations')}>Formations</li>
               <li className={`nav-link ${activePage === 'offres-emploi' ? 'active' : ''}`} onClick={() => navigateTo('offres-emploi')}>Emploi</li>
             </ul>
           </nav>
@@ -304,7 +205,7 @@ function App() {
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
           zIndex: 99,
-          border: '1px solid rgba(244, 243, 236, 0.9)',
+          border: '1px solid rgba(212, 232, 245, 0.9)',
           borderRadius: '24px',
           boxShadow: '0 20px 40px rgba(15, 23, 42, 0.08)',
           display: 'flex',
@@ -316,8 +217,6 @@ function App() {
           <span style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, cursor: 'pointer' }} onClick={() => navigateTo('accueil')}>Accueil</span>
           <span style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, cursor: 'pointer' }} onClick={() => navigateTo('a-propos')}>À Propos</span>
           <span style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, cursor: 'pointer' }} onClick={() => navigateTo('services')}>Nos Services</span>
-          <span style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, cursor: 'pointer' }} onClick={() => navigateTo('formations')}>Formations</span>
-          <span style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, cursor: 'pointer' }} onClick={() => navigateTo('realisations')}>Réalisations</span>
           <span style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, cursor: 'pointer' }} onClick={() => navigateTo('offres-emploi')}>Offres d'emploi</span>
           <span style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, cursor: 'pointer' }} onClick={() => navigateTo('galerie')}>Galerie</span>
           <span style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 500, cursor: 'pointer' }} onClick={() => navigateTo('contact')}>Contact & Devis</span>
@@ -329,8 +228,6 @@ function App() {
         {activePage === 'accueil' && <AccueilPage navigateTo={navigateTo} />}
         {activePage === 'a-propos' && <AProposPage navigateTo={navigateTo} />}
         {activePage === 'services' && <ServicesPage navigateTo={navigateTo} />}
-        {activePage === 'formations' && <FormationsPage />}
-        {activePage === 'realisations' && <RealisationsPage navigateTo={navigateTo} />}
         {activePage === 'offres-emploi' && <OffresEmploiPage />}
         {activePage === 'galerie' && <GaleriePage />}
         {activePage === 'contact' && <ContactPage />}
@@ -367,11 +264,10 @@ function App() {
    ========================================================================== */
 
 function AccueilPage({ navigateTo }) {
-  // Stats auto-increment animation simulation
-  const [stats, setStats] = useState({ experience: 0, clients: 0, formations: 0, staff: 0 });
+  const [stats, setStats] = useState({ experience: 0, clients: 0, projects: 0, staff: 0 });
 
   useEffect(() => {
-    const duration = 1500; // ms
+    const duration = 1500;
     const steps = 30;
     const intervalTime = duration / steps;
     let step = 0;
@@ -381,158 +277,199 @@ function AccueilPage({ navigateTo }) {
       setStats({
         experience: Math.min(10, Math.floor((10 / steps) * step)),
         clients: Math.min(150, Math.floor((150 / steps) * step)),
-        formations: Math.min(1000, Math.floor((1000 / steps) * step)),
+        projects: Math.min(80, Math.floor((80 / steps) * step)),
         staff: Math.min(500, Math.floor((500 / steps) * step))
       });
-
-      if (step >= steps) {
-        clearInterval(timer);
-      }
+      if (step >= steps) clearInterval(timer);
     }, intervalTime);
 
     return () => clearInterval(timer);
   }, []);
 
+  const trustItems = [
+    'RCCM RC/DLA/2016/B/2519',
+    'Placement & main-d\'œuvre qualifiée',
+    'BTP · Électricité · Plomberie',
+    'Douala depuis 2016'
+  ];
+
+  const whyUs = [
+    {
+      icon: Users,
+      title: 'Proximité & écoute',
+      desc: 'Une équipe basée à Douala, disponible et réactive sur l\'ensemble du territoire.'
+    },
+    {
+      icon: Clock,
+      title: 'Réactivité locale',
+      desc: 'Interventions rapides pour vos besoins RH, techniques et administratifs.'
+    },
+    {
+      icon: Shield,
+      title: 'Expertise pluridisciplinaire',
+      desc: 'RH, BTP, installations techniques, comptabilité et logiciels sous un même toit.'
+    }
+  ];
+
   return (
-    <div className="animate-fade-in">
-      {/* Hero Section */}
-      <section className="container hero-section">
-        <div className="hero-content">
-          <span className="hero-tagline">Cabinet agréé MINEFOP Cameroun</span>
-          <h1>Expertise en capital humain & autonomie technique</h1>
-          <p className="hero-description">
-            Paul World Placement & Ressources Humaines (PWP & RH) structure la croissance des entreprises au Cameroun : recrutement légal CNPS/DIPE, chantiers BTP avec forages intégrés, systèmes électriques de secours et formations certifiantes.
-          </p>
-          <div className="hero-actions">
-            <button className="btn-primary" onClick={() => navigateTo('contact')}>Demander un Devis</button>
-            <button className="btn-secondary" onClick={() => navigateTo('services')}>Nos Services</button>
+    <div className="home-page animate-fade-in">
+      <section className="home-hero">
+        <div className="container home-hero-inner">
+          <div className="home-hero-content">
+            <div className="home-hero-badges">
+              <span className="home-pill home-pill--accent">Placement & RH</span>
+              <span className="home-pill">Services aux entreprises</span>
+            </div>
+            <h1>Votre partenaire RH, technique et gestion au Cameroun</h1>
+            <p className="home-hero-lead">
+              Depuis 2016, PWP & RH accompagne les PME et les entreprises : mise à disposition de personnel, BTP, électricité et plomberie, comptabilité, logiciels de gestion et conseil.
+            </p>
+            <div className="home-hero-actions">
+              <button className="btn-primary" onClick={() => navigateTo('contact')}>Demander un devis</button>
+              <button className="btn-secondary btn-secondary--light" onClick={() => navigateTo('services')}>Découvrir nos services</button>
+            </div>
           </div>
-          <div style={{ marginTop: '2.5rem' }}>
-            <span className="minefop-badge">
-              <Award size={16} /> Agrément MINEFOP N° 319/MINEFOP (République du Cameroun)
+          <div className="home-hero-visual">
+            <div className="home-hero-img-wrap">
+              <img src={IMAGES.hero} alt="Équipe PWP & RH au travail" />
+            </div>
+            <div className="home-float-card home-float-card--top">
+              <Users size={22} />
+              <div>
+                <strong>Placement RH</strong>
+                <span>Recrutement · Paie · CNPS</span>
+              </div>
+            </div>
+            <div className="home-float-card home-float-card--bottom">
+              <Building size={22} />
+              <div>
+                <strong>Depuis 2016</strong>
+                <span>Douala · Yaoundé · Kribi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-trust">
+        <div className="container home-trust-inner">
+          {trustItems.map((item) => (
+            <span key={item} className="home-trust-item">
+              <CheckCircle size={16} /> {item}
             </span>
-          </div>
+          ))}
         </div>
-        <div className="hero-image-wrapper">
-          <div className="hero-img-container">
-            <img src="/hero_pwp.jpg" alt="PWP & RH - Siège de Douala" className="hero-img" />
+      </section>
+
+      <section className="home-compta">
+        <div className="container home-compta-grid">
+          <div className="home-compta-visual">
+            <img src={IMAGES.rh} alt="Services PWP & RH" />
           </div>
-          <div className="hero-accent-box">
-            <h3 className="hero-accent-title">Depuis 2016</h3>
-            <p className="hero-accent-text">Douala — Yaoundé — Kribi</p>
+          <div className="home-compta-content">
+            <span className="subtitle">Notre approche</span>
+            <h2>Un interlocuteur pour tous vos besoins</h2>
+            <p>
+              PWP & RH regroupe placement de personnel, travaux techniques, comptabilité et logiciels de gestion pour simplifier le quotidien des entreprises camerounaises.
+            </p>
+            <ul className="home-compta-list">
+              <li><CheckCircle size={18} /> Mise à disposition de personnel qualifié</li>
+              <li><CheckCircle size={18} /> BTP, électricité et plomberie</li>
+              <li><CheckCircle size={18} /> Comptabilité, fiscalité et conseil</li>
+              <li><CheckCircle size={18} /> Installation Sage, EBP & SAP</li>
+            </ul>
+            <button className="btn-primary" onClick={() => navigateTo('services')}>Voir tous nos services</button>
           </div>
         </div>
       </section>
 
-      {/* Stats Bar */}
-      <section className="stats-bar">
-        <div className="container stats-grid">
-          <div className="stat-item">
-            <div className="stat-number">{stats.experience}+</div>
-            <div className="stat-label">Années d'exercice locale</div>
+      <section className="home-stats">
+        <div className="container home-stats-grid">
+          <div className="home-stat">
+            <div className="home-stat-number">{stats.experience}+</div>
+            <div className="home-stat-label">Années d'exercice</div>
           </div>
-          <div className="stat-item">
-            <div className="stat-number">{stats.clients}+</div>
-            <div className="stat-label">Entreprises Partenaires</div>
+          <div className="home-stat">
+            <div className="home-stat-number">{stats.clients}+</div>
+            <div className="home-stat-label">Entreprises partenaires</div>
           </div>
-          <div className="stat-item">
-            <div className="stat-number">{stats.formations}+</div>
-            <div className="stat-label">Apprenants Certifiés</div>
+          <div className="home-stat">
+            <div className="home-stat-number">{stats.projects}+</div>
+            <div className="home-stat-label">Projets réalisés</div>
           </div>
-          <div className="stat-item">
-            <div className="stat-number">{stats.staff}+</div>
-            <div className="stat-label">Profils Placés en Intérim</div>
+          <div className="home-stat">
+            <div className="home-stat-number">{stats.staff}+</div>
+            <div className="home-stat-label">Profils placés</div>
           </div>
         </div>
       </section>
 
-      {/* Core Values / Business Snapshot */}
       <section className="section container">
         <div className="section-header">
-          <span className="subtitle">Nos Branches Clés</span>
-          <h2>Des solutions adaptées aux réalités locales</h2>
-          <p>
-            Nous allions la conformité administrative aux contraintes infrastructurelles (électricité, eau potable, logiciels ERP) pour assurer la continuité de vos activités au Cameroun.
-          </p>
+          <span className="subtitle">Nos activités</span>
+          <h2>Six domaines d'intervention</h2>
+          <p>PWP & RH couvre l'ensemble des besoins opérationnels des entreprises camerounaises.</p>
         </div>
+        <div className="home-services-grid">
+          {HOME_SERVICES.map((service) => {
+            const Icon = service.icon;
+            return (
+              <article
+                key={service.title}
+                className={`home-service-card${service.featured ? ' home-service-card--featured' : ''}`}
+              >
+                <div className="home-service-img">
+                  <img src={service.image} alt={service.title} />
+                  <div className="home-service-icon"><Icon size={20} /></div>
+                </div>
+                <div className="home-service-body">
+                  <h3>{service.title}</h3>
+                  <p>{service.desc}</p>
+                  <button className="btn-text" onClick={() => navigateTo('services')}>
+                    En savoir plus <ChevronRight size={16} />
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
-        <div className="services-snapshot-grid">
-          {/* Card 1: Placement RH */}
-          <div className="service-card">
-            <div className="service-icon-box">
-              <Users size={24} />
-            </div>
-            <h3>Intérim & Placement</h3>
-            <p>
-              Mise à disposition rapide de personnel temporaire ou permanent. Gestion des contrats, de la paie, des déclarations CNPS et documents DIPE au Cameroun.
-            </p>
-            <button className="btn-text" onClick={() => navigateTo('services')} style={{ alignSelf: 'flex-start' }}>En savoir plus <ChevronRight size={16} /></button>
+      <section className="home-why">
+        <div className="container">
+          <div className="section-header section-header--light">
+            <span className="subtitle">Pourquoi PWP & RH</span>
+            <h2>Un partenaire de confiance pour votre entreprise</h2>
           </div>
-
-          {/* Card 2: BTP & Travaux */}
-          <div className="service-card">
-            <div className="service-icon-box">
-              <HardHat size={24} />
-            </div>
-            <h3>BTP, Forages & Énergie</h3>
-            <p>
-              Réalisation de chantiers de construction civile R+X, forage d'eau avec château d'eau, plomberie et réseaux électriques autonomes (solaire / groupe électrogène).
-            </p>
-            <button className="btn-text" onClick={() => navigateTo('services')} style={{ alignSelf: 'flex-start' }}>En savoir plus <ChevronRight size={16} /></button>
-          </div>
-
-          {/* Card 3: Formations Logiciels */}
-          <div className="service-card">
-            <div className="service-icon-box">
-              <BookOpen size={24} />
-            </div>
-            <h3>Formations Progiciels</h3>
-            <p>
-              Installation, configuration et formation agréée sur Sage i7 (SYSCOHADA), SAP, EBP, bureautique Excel avancé et fiscalité de la Direction Générale des Impôts (DGI).
-            </p>
-            <button className="btn-text" onClick={() => navigateTo('formations')} style={{ alignSelf: 'flex-start' }}>Découvrir le catalogue <ChevronRight size={16} /></button>
+          <div className="home-why-grid">
+            {whyUs.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="home-why-card">
+                  <div className="home-why-icon"><Icon size={24} /></div>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Trust & Credibility Section */}
-      <section className="section" style={{ backgroundColor: '#ffffff' }}>
-        <div className="container" style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '4rem', alignItems: 'center', textAlign: 'left' }}>
+      <section className="home-cta">
+        <div className="container home-cta-inner">
           <div>
-            <span className="subtitle" style={{ color: 'var(--accent-dark)', textTransform: 'uppercase', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.1em' }}>Agrément de l'État</span>
-            <h2 style={{ marginTop: '0.5rem' }}>Délivrance d'attestations officielles certifiées MINEFOP</h2>
-            <p style={{ marginTop: '1.5rem', fontSize: '1.05rem' }}>
-              En tant que cabinet de formation professionnelle continue agréé par le **Ministère de l'Emploi et de la Formation Professionnelle (MINEFOP)** sous le numéro **319/MINEFOP**, nous proposons des parcours de formation certifiants.
-            </p>
-            <p style={{ fontSize: '1.05rem' }}>
-              Nos attestations de fin de formation facilitent l'insertion professionnelle immédiate en s'appuyant sur des ateliers de saisie réelle basés sur la fiscalité camerounaise et le système comptable SYSCOHADA.
-            </p>
-            <ul style={{ listStyle: 'none', margin: '2rem 0', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '1rem' }}>
-                <CheckCircle size={18} style={{ color: 'var(--accent)' }} /> Certifications conformes aux exigences du MINEFOP
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '1rem' }}>
-                <CheckCircle size={18} style={{ color: 'var(--accent)' }} /> Formations axées sur la Loi des Finances du Cameroun
-              </li>
-              <li style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '1rem' }}>
-                <CheckCircle size={18} style={{ color: 'var(--accent)' }} /> Enseignement dispensé par des praticiens seniors locaux
-              </li>
-            </ul>
-            <button className="btn-primary" onClick={() => navigateTo('a-propos')}>Notre Identité & Rôle</button>
+            <h2>Prêt à simplifier la gestion de votre entreprise ?</h2>
+            <p>Contactez-nous pour une étude gratuite sous 24h ouvrées.</p>
           </div>
-          <div style={{ border: '1px solid var(--border-dark)', padding: '3rem 2rem', backgroundColor: 'var(--accent-light)', textAlign: 'center' }}>
-            <Award size={64} style={{ color: 'var(--accent-dark)', marginBottom: '1.5rem' }} />
-            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: 'var(--primary)', marginBottom: '1rem' }}>Agrément Ministériel</h3>
-            <p style={{ fontSize: '0.95rem', color: 'var(--text-muted)' }}>République du Cameroun</p>
-            <div style={{ height: '1px', backgroundColor: 'var(--border-dark)', margin: '1.5rem 0' }}></div>
-            <p style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--primary)', letterSpacing: '0.05em' }}>N° 319/MINEFOP</p>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-light)', marginTop: '0.5rem' }}>Reconnu sur toute l'étendue du territoire national</p>
+          <div className="home-cta-actions">
+            <button className="btn-primary btn-primary--inverted" onClick={() => navigateTo('contact')}>Nous contacter</button>
+            <a href="https://wa.me/237694244666" className="btn-secondary btn-secondary--inverted" target="_blank" rel="noopener noreferrer">
+              WhatsApp direct
+            </a>
           </div>
         </div>
       </section>
-
-      {/* Testimonial Section */}
-      <TestimonialSlider />
     </div>
   );
 }
@@ -542,86 +479,137 @@ function AccueilPage({ navigateTo }) {
    ========================================================================== */
 
 function AProposPage({ navigateTo }) {
+  const activities = [
+    { icon: Users, title: 'Mise à disposition de personnel', desc: 'Recrutement, contrats, paie, CNPS et DIPE.' },
+    { icon: HardHat, title: 'BTP', desc: 'Construction, gros œuvre et travaux publics.' },
+    { icon: Zap, title: 'Électricité & plomberie', desc: 'Installations techniques pour bâtiments et industries.' },
+    { icon: Calculator, title: 'Comptabilité & fiscalité', desc: 'Tenue comptable, DSF, déclarations DGI, SYSCOHADA.' },
+    { icon: Monitor, title: 'Logiciels de gestion', desc: 'Installation et paramétrage Sage, EBP et SAP.' },
+    { icon: Briefcase, title: 'Conseil en gestion', desc: 'Organisation, RH et accompagnement des dirigeants.' }
+  ];
+
   return (
-    <div className="container section animate-fade-in">
-      <div className="section-header">
-        <span className="subtitle">Notre Cabinet</span>
-        <h2>Une structure camerounaise proche de vos réalités</h2>
-        <p>
-          Découvrez notre parcours à Douala, Yaoundé et Kribi, ainsi que nos solutions de formation et d'ingénierie technique depuis 2016.
-        </p>
-      </div>
+    <div className="animate-fade-in">
+      <section className="about-hero">
+        <div className="container about-hero-grid">
+          <div className="about-hero-content">
+            <span className="subtitle">À propos de nous</span>
+            <h1>Paul World Placement & Ressources Humaines</h1>
+            <p>
+              Société camerounaise fondée en 2016 à Douala, PWP & RH accompagne les entreprises en placement de personnel, travaux techniques, gestion administrative et conseil au quotidien.
+            </p>
+            <div className="about-hero-meta">
+              <div className="about-meta-item"><MapPin size={18} /> Ange Raphael, Douala</div>
+              <div className="about-meta-item"><Building size={18} /> Depuis 2016</div>
+            </div>
+            <button className="btn-primary" onClick={() => navigateTo('contact')}>Nous contacter</button>
+          </div>
+          <div className="about-hero-visual">
+            <img src={IMAGES.hero} alt="PWP et RH activités professionnelles" />
+          </div>
+        </div>
+      </section>
 
-      <div className="about-grid">
-        <div className="about-text">
-          <h3 className="about-intro-title">Paul World Placement & Ressources Humaines</h3>
-          <p>
-            Fondé en 2016 à Douala, PWP & RH s’est structuré pour répondre aux faiblesses opérationnelles récurrentes des entreprises d’Afrique subsaharienne : le manque de personnel directement qualifié pour l’utilisation des logiciels ERP et les pannes récurrentes d’infrastructures techniques (eau et électricité).
-          </p>
-          <p>
-            Pour y répondre, nous avons associé une direction de ressources humaines chevronnée, capable de recruter et de gérer administrativement des dizaines d’employés pour de grands groupes industriels, à une équipe d’ingénieurs et techniciens de terrain gérant chantiers immobiliers, forages, installations solaires et déploiements informatiques.
-          </p>
-
-          <div className="about-minefop-section">
-            <h4 className="about-minefop-title">Agrément d'État N° 319/MINEFOP</h4>
-            <p className="about-minefop-text">
-              Notre agrément délivré par le MINEFOP valide la rigueur pédagogique de notre centre et permet aux entreprises d'inscrire leurs salariés dans le cadre du plan de développement des compétences, en conformité totale avec le système fiscal et comptable SYSCOHADA.
+      <section className="container section">
+        <div className="about-mv-grid">
+          <div className="about-mv-card">
+            <span className="about-mv-label">Notre mission</span>
+            <h3>Faciliter la gestion des entreprises camerounaises</h3>
+            <p>
+              Offrir des services fiables en ressources humaines, techniques et administratifs pour permettre à nos clients de se concentrer sur leur cœur de métier.
+            </p>
+          </div>
+          <div className="about-mv-card">
+            <span className="about-mv-label">Notre vision</span>
+            <h3>Devenir un partenaire de référence à Douala</h3>
+            <p>
+              Être reconnu pour la qualité de nos prestations RH et techniques, la rigueur de notre accompagnement et la proximité avec nos clients entreprises.
             </p>
           </div>
         </div>
+      </section>
 
-        <div>
-          <h3 style={{ fontSize: '1.6rem', marginBottom: '2rem', textAlign: 'left', fontFamily: 'var(--font-serif)' }}>Notre Chronologie locale</h3>
+      <section className="section about-presentation">
+        <div className="container about-presentation-grid">
+          <div>
+            <span className="subtitle">Qui sommes-nous ?</span>
+            <h2>Une équipe au service des entreprises</h2>
+            <p>
+              PWP & RH est une société camerounaise spécialisée dans la mise à disposition de la main-d'œuvre qualifiée, les Bâtiments et Travaux Publics, l'électricité et la plomberie, la comptabilité et la fiscalité, l'installation et le paramétrage des logiciels de gestion (Sage, EBP, SAP), ainsi que le conseil en gestion d'entreprise.
+            </p>
+            <p>
+              Nous intervenons auprès des PME, des promoteurs, des industriels et des cabinets qui ont besoin d'un partenaire réactif, basé à Douala et opérationnel sur l'ensemble du territoire national.
+            </p>
+          </div>
+          <div className="about-facts-card">
+            <h4>Informations clés</h4>
+            <ul className="about-facts-list">
+              <li><strong>Raison sociale :</strong> Paul World Placement & Ressources Humaines</li>
+              <li><strong>RCCM :</strong> RC/DLA/2016/B/2519</li>
+              <li><strong>N° contribuable :</strong> M061612529187Q</li>
+              <li><strong>Siège :</strong> Ange Raphael, Face Hôtel Le Sélect, Douala</li>
+              <li><strong>BP :</strong> 5257 Douala</li>
+              <li><strong>Contact :</strong> 694 24 46 66 / 652 12 86 63</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="container section">
+        <div className="section-header">
+          <span className="subtitle">Nos domaines</span>
+          <h2>Six activités complémentaires</h2>
+          <p>Six activités complémentaires au service de la performance de votre entreprise.</p>
+        </div>
+        <div className="about-activities-grid">
+          {activities.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div key={idx} className="about-activity-card">
+                <div className="about-activity-icon"><Icon size={22} /></div>
+                <h4>{item.title}</h4>
+                <p>{item.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="section about-timeline-section">
+        <div className="container">
+          <div className="section-header">
+            <span className="subtitle">Notre parcours</span>
+            <h2>Une croissance au rythme de nos clients</h2>
+          </div>
           <div className="timeline">
             <div className="timeline-item">
               <div className="timeline-year">2016</div>
-              <div className="timeline-title">Lancement des activités RH à Douala</div>
-              <p className="timeline-desc">Assistance en recrutement et placement temporaire de personnel d'exécution pour les entreprises de la zone portuaire de Douala (PAD).</p>
+              <div className="timeline-title">Création à Douala</div>
+              <p className="timeline-desc">Lancement des activités de placement et de mise à disposition de personnel pour les entreprises de la région de Douala.</p>
             </div>
             <div className="timeline-item">
               <div className="timeline-year">2019</div>
-              <div className="timeline-title">Création de la branche Technique BTP & Énergie</div>
-              <p className="timeline-desc">Face à la forte demande en autonomie industrielle, intégration de services d'installation de groupes, panneaux solaires, et de réalisation de forages d'eau résidentiels et industriels.</p>
+              <div className="timeline-title">Développement BTP & techniques</div>
+              <p className="timeline-desc">Ouverture des branches BTP, électricité et plomberie pour répondre aux besoins infrastructurels des clients.</p>
             </div>
             <div className="timeline-item">
-              <div className="timeline-year">2022</div>
-              <div className="timeline-title">Agrément National MINEFOP N° 319</div>
-              <p className="timeline-desc">Homologation de nos parcours de formation continue certifiants sur les logiciels Sage Comptabilité/Paie et la fiscalité camerounaise.</p>
+              <div className="timeline-year">2021</div>
+              <div className="timeline-title">Comptabilité, logiciels & conseil</div>
+              <p className="timeline-desc">Renforcement de l'offre en comptabilité, fiscalité, paramétrage Sage/EBP/SAP et conseil en gestion d'entreprise.</p>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Vision & Values */}
-      <div style={{ marginTop: '6rem' }}>
-        <h3 style={{ fontSize: '2rem', fontFamily: 'var(--font-serif)', marginBottom: '1rem' }}>Nos Principes Fondamentaux</h3>
-        <p style={{ maxWidth: '600px', margin: '0 auto 4rem auto' }}>
-          La rigueur africaine d'exécution au service de la conformité internationale.
-        </p>
-
-        <div className="values-grid">
-          <div className="value-item">
-            <span className="value-number">01</span>
-            <h4 className="value-title">Rigueur Fiscale</h4>
-            <p className="value-desc">Nous garantissons le strict respect des lois de finances locales camerounaises et la bonne application du SYSCOHADA.</p>
+      <section className="container section">
+        <div className="about-cta-box">
+          <div>
+            <h3>Besoin d'un accompagnement ?</h3>
+            <p>Contactez notre équipe pour une étude gratuite de vos besoins sous 24h.</p>
           </div>
-          <div className="value-item">
-            <span className="value-number">02</span>
-            <h4 className="value-title">Sécurisation légale</h4>
-            <p className="value-desc">Gestion stricte des déclarations CNPS et du DIPE pour écarter tout risque juridique d'indemnité ou de redressement pour nos clients.</p>
-          </div>
-          <div className="value-item">
-            <span className="value-number">03</span>
-            <h4 className="value-title">Autonomie Technique</h4>
-            <p className="value-desc">Dans tous nos chantiers de BTP et d'électricité, nous pensons à l'indépendance énergétique (solaire/groupe) et hydraulique (forage).</p>
-          </div>
-          <div className="value-item">
-            <span className="value-number">04</span>
-            <h4 className="value-title">Proximité (Ange Raphael)</h4>
-            <p className="value-desc">Basés face à l’Hôtel Le Sélect de Douala, à proximité des pôles universitaires comme l’IUT, nous restons réactifs et proches de nos partenaires.</p>
-          </div>
+          <button className="btn-primary" onClick={() => navigateTo('contact')}>Demander un devis</button>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
@@ -634,256 +622,134 @@ function ServicesPage({ navigateTo }) {
   return (
     <div className="container section animate-fade-in">
       <div className="section-header">
-        <span className="subtitle">Prestations B2B & Techniques</span>
-        <h2>Des services structurants pour l'entreprise camerounaise</h2>
+        <span className="subtitle">Nos activités</span>
+        <h2>Les services de PWP & RH</h2>
         <p>
-          De la mise à disposition réglementaire de personnel technique à la sécurisation énergétique de vos bâtiments, nous couvrons vos besoins essentiels.
+          PWP & RH propose six prestations complémentaires pour accompagner les entreprises camerounaises au quotidien.
         </p>
       </div>
 
       <div className="services-list-container">
-        {/* Service 1: Placement RH */}
         <div className="service-row">
           <div className="service-row-content">
             <span className="service-row-num">01</span>
-            <h3>Mise à Disposition de Personnel & Intérim</h3>
+            <h3>Mise à disposition de la main-d'œuvre qualifiée</h3>
             <p>
-              Bénéficiez d'une main-d'œuvre qualifiée sans alourdir votre gestion administrative interne. Nous gérons le recrutement, les contrats, le versement des salaires, et l'établissement des DIPE et CNPS.
-            </p>
-            <p>
-              Nous mettons à votre disposition des profils variés : ouvriers qualifiés du BTP, manutentionnaires portuaires pour Douala et Kribi, secrétaires administratifs ou comptables Sage.
+              Nous mettons à votre disposition du personnel qualifié temporaire ou permanent, en prenant en charge le recrutement, les contrats, la paie et les déclarations sociales (CNPS, DIPE).
             </p>
             <ul className="service-feature-list">
+              <li className="service-feature-item"><CheckCircle size={16} /> Recrutement et placement rapide</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Gestion des contrats et de la paie</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Déclarations CNPS & DIPE</li>
               <li className="service-feature-item"><CheckCircle size={16} /> Conformité Code du Travail</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Télé-déclaration CNPS & DIPE</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Contrats d'intérim sécurisés</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Remplacement rapide de profils</li>
             </ul>
             <button className="btn-secondary" onClick={() => navigateTo('contact')}>Demander des profils</button>
           </div>
           <div className="service-row-img-container">
-            <img src="/service_rh.jpg" alt="Intérim PWP Cameroun" className="service-row-img" />
+            <img src={IMAGES.rh} alt="Placement personnel PWP Cameroun" className="service-row-img" />
           </div>
         </div>
 
-        {/* Service 2: BTP & Forages */}
         <div className="service-row reverse">
           <div className="service-row-content">
             <span className="service-row-num">02</span>
-            <h3>BTP & Forages d'Eau Potable</h3>
+            <h3>Comptabilité et fiscalité</h3>
             <p>
-              Nous réalisons vos projets immobiliers commerciaux et d'habitation au Cameroun, en intégrant systématiquement des solutions d'autonomie en eau potable (indispensables face aux coupures de réseau).
-            </p>
-            <p>
-              Nos équipes effectuent des forages profonds, installent des pompes immergées de qualité, des châteaux d'eau sur pylônes métalliques et des filtres de potabilisation.
+              Tenue de comptabilité, déclarations fiscales, montage de la liasse DSF et accompagnement auprès de la DGI camerounaise, en conformité avec le SYSCOHADA Révisé.
             </p>
             <ul className="service-feature-list">
-              <li className="service-feature-item"><CheckCircle size={16} /> Gros œuvre & Rénovation R+X</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Forages & Châteaux d'eau</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Pompage solaire et électrique</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Plomberie et assainissement</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Comptabilité générale et analytique</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Déclarations TVA, IS et impôts locaux</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Montage DSF et télé-déclaration (impots.cm)</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Assistance fiscale et contrôle de gestion</li>
             </ul>
-            <button className="btn-secondary" onClick={() => navigateTo('contact')}>Proposer mon projet BTP</button>
+            <button className="btn-secondary" onClick={() => navigateTo('contact')}>Demander un accompagnement</button>
           </div>
           <div className="service-row-img-container">
-            <img src="/service_btp.jpg" alt="BTP Forage Cameroun" className="service-row-img" />
+            <img src={IMAGES.logiciels} alt="Comptabilité et fiscalité Cameroun" className="service-row-img" />
           </div>
         </div>
 
-        {/* Service 3: Electricité et Energie de Secours */}
         <div className="service-row">
           <div className="service-row-content">
             <span className="service-row-num">03</span>
-            <h3>Électricité Générale & Autonomie Énergétique</h3>
+            <h3>Bâtiments et Travaux Publics (BTP)</h3>
             <p>
-              Faites face aux délestages d'énergie réguliers au Cameroun (Eneo) grâce à nos solutions d'énergie de secours adaptées.
-            </p>
-            <p>
-              Nous installons des armoires d'inversion automatique Eneo / Groupe Électrogène, des parcs de panneaux solaires avec batteries, et réalisons la mise en conformité électrique contre les surtensions destructrices.
+              Réalisation de chantiers de construction civile, gros œuvre, rénovation et travaux publics pour les entreprises et particuliers au Cameroun.
             </p>
             <ul className="service-feature-list">
-              <li className="service-feature-item"><CheckCircle size={16} /> Armoire d'Inversion automatique</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Panneaux solaires photovoltaïques</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Câblage industriel basse tension</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Protections parafoudres et surtensions</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Gros œuvre & construction R+X</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Rénovation de bâtiments</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Terrassement et maçonnerie</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Suivi et coordination de chantier</li>
             </ul>
-            <button className="btn-secondary" onClick={() => navigateTo('contact')}>Demander une étude électrique</button>
+            <button className="btn-secondary" onClick={() => navigateTo('contact')}>Proposer un projet BTP</button>
           </div>
           <div className="service-row-img-container">
-            <img src="/service_it.jpg" alt="Électricité Énergie Cameroun" className="service-row-img" />
+            <img src={IMAGES.btp} alt="Chantiers BTP Cameroun" className="service-row-img" />
           </div>
         </div>
 
-        {/* Service 4: Logiciels de gestion */}
         <div className="service-row reverse">
           <div className="service-row-content">
             <span className="service-row-num">04</span>
-            <h3>Installation & Paramétrage de Logiciels</h3>
+            <h3>Électricité et plomberie</h3>
             <p>
-              Nous installons vos bases de données SQL Server et paramétrons vos logiciels de gestion SAGE i7 (Comptabilité, Paie, Gestion Commerciale) selon la fiscalité camerounaise et la liasse fiscale DSF en vigueur.
-            </p>
-            <p>
-              Nos configurations prennent en compte les taux locaux de la CNPS, l'impôt sur le revenu (IRPP), le versement patronal au Fonds National de l'Emploi (FNE) et la taxe de développement local (TDL).
+              Installations électriques, câblage, plomberie, assainissement et réseaux techniques pour bâtiments résidentiels, commerciaux et industriels.
             </p>
             <ul className="service-feature-list">
-              <li className="service-feature-item"><CheckCircle size={16} /> Paramétrage IRPP/CNPS Cameroun</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Intégration bases de données SQL</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Liaison avec la DSF SYSCOHADA</li>
-              <li className="service-feature-item"><CheckCircle size={16} /> Assistance technique sur site</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Installations électriques BT</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Plomberie et assainissement</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Armoires d'inversion et groupes</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Panneaux solaires et énergie de secours</li>
             </ul>
-            <button className="btn-secondary" onClick={() => navigateTo('formations')}>Consulter les formations</button>
+            <button className="btn-secondary" onClick={() => navigateTo('contact')}>Demander une intervention</button>
           </div>
           <div className="service-row-img-container">
-            <img src="/service_it.jpg" alt="Intégration Logiciels Sage Cameroun" className="service-row-img" />
+            <img src={IMAGES.electricite} alt="Électricité et plomberie Cameroun" className="service-row-img" />
+          </div>
+        </div>
+
+        <div className="service-row">
+          <div className="service-row-content">
+            <span className="service-row-num">05</span>
+            <h3>Installation, paramétrage et formation dans les logiciels de gestion</h3>
+            <p>
+              Installation, paramétrage et prise en main des logiciels Sage, EBP et SAP adaptés à la fiscalité et à la comptabilité camerounaises (SYSCOHADA).
+            </p>
+            <ul className="service-feature-list">
+              <li className="service-feature-item"><CheckCircle size={16} /> Sage Comptabilité, Paie & Gestion Commerciale</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> EBP et SAP</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Paramétrage CNPS, IRPP, DSF</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Assistance et prise en main sur site</li>
+            </ul>
+            <button className="btn-secondary" onClick={() => navigateTo('contact')}>Demander un déploiement logiciel</button>
+          </div>
+          <div className="service-row-img-container">
+            <img src={IMAGES.logiciels} alt="Logiciels Sage EBP SAP Cameroun" className="service-row-img" />
+          </div>
+        </div>
+
+        <div className="service-row reverse">
+          <div className="service-row-content">
+            <span className="service-row-num">06</span>
+            <h3>Conseil en gestion d'entreprise</h3>
+            <p>
+              Accompagnement des entreprises en organisation, gestion administrative et ressources humaines pour améliorer leur performance opérationnelle.
+            </p>
+            <ul className="service-feature-list">
+              <li className="service-feature-item"><CheckCircle size={16} /> Organisation administrative et RH</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Structuration des processus internes</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Optimisation de la gestion d'entreprise</li>
+              <li className="service-feature-item"><CheckCircle size={16} /> Appui à la direction et aux décideurs</li>
+            </ul>
+            <button className="btn-secondary" onClick={() => navigateTo('contact')}>Demander un conseil</button>
+          </div>
+          <div className="service-row-img-container">
+            <img src={IMAGES.bureau} alt="Conseil en gestion PWP Cameroun" className="service-row-img" />
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-/* ==========================================================================
-   PAGE: FORMATIONS (TRAINING CATALOG)
-   ========================================================================== */
-
-function FormationsPage() {
-  const [filter, setFilter] = useState('Tous');
-  const [selectedFormation, setSelectedFormation] = useState(null);
-
-  const filteredFormations = filter === 'Tous' 
-    ? FORMATIONS_DATA 
-    : FORMATIONS_DATA.filter(f => f.category === filter);
-
-  const categories = ['Tous', 'Logiciels de Gestion', 'Comptabilité / Fiscalité', 'Ressources Humaines', 'Bureautique'];
-
-  return (
-    <div className="container section animate-fade-in">
-      <div className="section-header">
-        <span className="subtitle">Agrément N° 319/MINEFOP</span>
-        <h2>Formations Professionnelles & Pratiques</h2>
-        <p>
-          Acquérez des compétences directement opérationnelles pour le marché du travail camerounais et de la sous-région CEMAC.
-        </p>
-      </div>
-
-      {/* Filter Buttons */}
-      <div className="formations-filter-bar">
-        {categories.map(cat => (
-          <button 
-            key={cat} 
-            className={`filter-btn ${filter === cat ? 'active' : ''}`}
-            onClick={() => setFilter(cat)}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      {/* Formations Grid */}
-      <div className="formations-grid">
-        {filteredFormations.map(formation => (
-          <div key={formation.id} className="formation-card">
-            <span className="formation-category">{formation.category}</span>
-            <h4>{formation.title}</h4>
-            <div className="formation-meta">
-              <span className="formation-meta-item"><Clock size={14} /> {formation.duration}</span>
-              <span className="formation-meta-item"><Award size={14} /> {formation.level}</span>
-            </div>
-            <p className="formation-desc">{formation.desc}</p>
-            <button 
-              className="btn-text" 
-              style={{ alignSelf: 'flex-start', marginTop: 'auto' }}
-              onClick={() => setSelectedFormation(formation)}
-            >
-              Détails & Inscription <ChevronRight size={16} />
-            </button>
-          </div>
-        ))}
-      </div>
-
-      {/* Detail Modal */}
-      {selectedFormation && (
-        <div className="modal-overlay" onClick={() => setSelectedFormation(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedFormation(null)}><X size={24} /></button>
-            <span className="modal-category">{selectedFormation.category}</span>
-            <h3 className="modal-title">{selectedFormation.title}</h3>
-            
-            <div className="modal-meta">
-              <span className="modal-meta-item"><Clock size={16} /> <strong>Volume Horaire :</strong> {selectedFormation.duration}</span>
-              <span className="modal-meta-item"><Award size={16} /> <strong>Niveau d'entrée :</strong> {selectedFormation.level}</span>
-            </div>
-
-            <div style={{ textAlign: 'left', marginTop: '1.5rem' }}>
-              <h4 className="modal-section-title">Objectifs pédagogiques</h4>
-              <p>{selectedFormation.desc}</p>
-
-              <h4 className="modal-section-title">Profils des participants</h4>
-              <p>{selectedFormation.target}</p>
-
-              <h4 className="modal-section-title">Contenu détaillé du programme</h4>
-              <ul className="modal-list">
-                {selectedFormation.program.map((item, idx) => (
-                  <li key={idx} className="modal-list-item">{item}</li>
-                ))}
-              </ul>
-
-              <div style={{ backgroundColor: 'var(--accent-light)', padding: '1.5rem', marginTop: '2.5rem', border: '1px solid rgba(197, 168, 128, 0.2)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <p style={{ marginBottom: 0, fontSize: '0.95rem' }}>
-                  <strong>Modalités :</strong> Cours pratiques sur PC, séances du soir (pour professionnels) et cours du jour. Attestations certifiées MINEFOP remises en fin de parcours après examen écrit et cas pratique.
-                </p>
-                <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                  <a href={`https://wa.me/237694244666?text=Bonjour,%20je%20souhaite%20m'inscrire%20à%20la%20formation%20${selectedFormation.title}`} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: '0.6rem 1.5rem', fontSize: '0.85rem' }}>
-                    S'inscrire via WhatsApp
-                  </a>
-                  <a href="mailto:paulworld2016@yahoo.com" className="btn-secondary" style={{ padding: '0.6rem 1.5rem', fontSize: '0.85rem' }}>
-                    Devis et Calendrier de Session (PDF)
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* ==========================================================================
-   PAGE: REALISATIONS (PORTFOLIO & PROJECTS)
-   ========================================================================== */
-
-function RealisationsPage({ navigateTo }) {
-  return (
-    <div className="animate-fade-in">
-      <div className="container section">
-        <div className="section-header">
-          <span className="subtitle">Nos chantiers & Déploiements</span>
-          <h2>Projets Réalisés au Cameroun</h2>
-          <p>
-            Découvrez nos chantiers de construction civile, installations électriques autonomes et intégrations informatiques achevées avec succès.
-          </p>
-        </div>
-
-        <div className="projects-grid">
-          {PROJECTS_DATA.map((project, idx) => (
-            <div key={idx} className="project-card">
-              <div className="project-img-box">
-                <img src={project.image} alt={project.title} className="project-img" />
-              </div>
-              <span className="project-client">{project.client}</span>
-              <h4>{project.title}</h4>
-              <p style={{ fontSize: '0.95rem', marginBottom: 0 }}>{project.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <button className="btn-primary" onClick={() => navigateTo('contact')}>Démarrer une collaboration</button>
-        </div>
-      </div>
-
-      <TestimonialSlider />
     </div>
   );
 }
@@ -1055,7 +921,7 @@ function OffresEmploiPage() {
 function GaleriePage() {
   const [filter, setFilter] = useState('Tous');
 
-  const categories = ['Tous', 'Équipe', 'Chantiers', 'Formations'];
+  const categories = ['Tous', 'Équipe', 'Chantiers', 'Logiciels'];
 
   const filteredGallery = filter === 'Tous'
     ? GALLERY_DATA
@@ -1067,11 +933,12 @@ function GaleriePage() {
         <span className="subtitle">Nos activités en images</span>
         <h2>Galerie Photos de l'Équipe & Chantiers</h2>
         <p>
-          Découvrez la vie au sein de notre cabinet à Douala, le quotidien de nos techniciens de BTP sur site et nos salles d'études pratiques.
+          Découvrez la vie au sein de notre cabinet à Douala, nos équipes sur chantier et nos interventions techniques.
         </p>
       </div>
 
       {/* Filter Buttons */}
+      {categories.length > 1 && (
       <div className="formations-filter-bar">
         {categories.map(cat => (
           <button 
@@ -1083,8 +950,17 @@ function GaleriePage() {
           </button>
         ))}
       </div>
+      )}
 
-      {/* Grid */}
+      {filteredGallery.length === 0 ? (
+        <div className="empty-state">
+          <p>Aucune photo disponible pour le moment.</p>
+          <p style={{ fontSize: '0.95rem', marginTop: '0.5rem' }}>
+            Pour publier vos photos d'équipe, chantiers ou activités, contactez-nous à{' '}
+            <a href="mailto:paulworld2016@yahoo.com">paulworld2016@yahoo.com</a>.
+          </p>
+        </div>
+      ) : (
       <div className="gallery-grid">
         {filteredGallery.map((item, idx) => (
           <div key={idx} className="gallery-item">
@@ -1098,6 +974,7 @@ function GaleriePage() {
           </div>
         ))}
       </div>
+      )}
     </div>
   );
 }
@@ -1119,10 +996,7 @@ function ContactPage() {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData(prev => ({ ...prev, [name]: value }));
   };
 
   const handleFormSubmit = (e) => {
@@ -1144,179 +1018,175 @@ function ContactPage() {
   };
 
   return (
-    <div className="container section animate-fade-in">
-      <div className="section-header">
-        <span className="subtitle">Douala — Cameroun</span>
-        <h2>Contact & Demande de tarification</h2>
-        <p>
-          Bénéficiez d'une étude technique et commerciale gratuite sous 24h pour vos projets au Cameroun.
-        </p>
-      </div>
-
-      <div className="contact-layout">
-        {/* Contact Info Side */}
-        <div className="contact-info-panel">
-          <p className="contact-intro-desc">
-            Passez directement à notre cabinet ou prenez contact avec nos chargés d'affaires par téléphone.
-          </p>
-
-          <div className="contact-details-list">
-            <div className="contact-detail-card">
-              <div className="contact-detail-icon"><MapPin size={20} /></div>
-              <div className="contact-detail-content">
-                <h5>Adresse du Bureau principal</h5>
-                <p>Ange Raphael, Face Hôtel Le Sélect</p>
-                <p>(À côté de l’IUT de Douala)</p>
-                <p>BP 5257 Douala — Cameroun</p>
-              </div>
-            </div>
-
-            <div className="contact-detail-card">
-              <div className="contact-detail-icon"><Phone size={20} /></div>
-              <div className="contact-detail-content">
-                <h5>Secrétariat & Direction</h5>
-                <p><a href="tel:+237694244666">(+237) 694 24 46 66</a> (WhatsApp Direct)</p>
-                <p><a href="tel:+237652128663">(+237) 652 12 86 63</a></p>
-              </div>
-            </div>
-
-            <div className="contact-detail-card">
-              <div className="contact-detail-icon"><Mail size={20} /></div>
-              <div className="contact-detail-content">
-                <h5>Courriel Professionnel</h5>
-                <p><a href="mailto:paulworld2016@yahoo.com">paulworld2016@yahoo.com</a></p>
-              </div>
-            </div>
-          </div>
-
-          {/* Map Location Mockup */}
-          <div className="contact-map-card">
-            <div className="contact-map-placeholder">
-              <MapPin size={36} />
-              <p style={{ fontWeight: 500, color: 'var(--primary)', marginBottom: '0.25rem' }}>PWP & RH - Douala</p>
-              <p style={{ fontSize: '0.85rem', maxWidth: '300px' }}>Ange Raphael, face Hôtel Le Sélect, à proximité de l’IUT de Douala, Cameroun</p>
-              <a 
-                href="https://maps.google.com/?q=Hotel+Le+Select+Douala+Cameroun" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="btn-text" 
-                style={{ marginTop: '1rem', fontSize: '0.85rem' }}
-              >
-                Ouvrir la carte <ArrowUpRight size={14} />
-              </a>
-            </div>
-          </div>
+    <div className="contact-page animate-fade-in">
+      <section className="contact-hero">
+        <div className="container contact-hero-inner">
+          <span className="subtitle contact-hero-subtitle">Contact & devis</span>
+          <h1>Parlons de votre projet</h1>
+          <p>Étude technique et commerciale gratuite sous 24h ouvrées pour vos besoins en RH, BTP, comptabilité ou logiciels.</p>
         </div>
+      </section>
 
-        {/* Contact Form Side */}
-        <div className="contact-form-panel">
-          <h3>Formulaire d’Étude & Devis</h3>
-          <p>Indiquez vos besoins en effectifs d'intérim, vos projets de BTP/électricité ou le module de formation souhaité.</p>
+      <section className="contact-quick">
+        <div className="container contact-quick-grid">
+          <a href="https://wa.me/237694244666" className="contact-quick-card" target="_blank" rel="noopener noreferrer">
+            <div className="contact-quick-icon contact-quick-icon--whatsapp"><MessageSquare size={22} /></div>
+            <div>
+              <strong>WhatsApp</strong>
+              <span>(+237) 694 24 46 66</span>
+            </div>
+            <ArrowUpRight size={18} className="contact-quick-arrow" />
+          </a>
+          <a href="tel:+237694244666" className="contact-quick-card">
+            <div className="contact-quick-icon"><Phone size={22} /></div>
+            <div>
+              <strong>Téléphone</strong>
+              <span>(+237) 694 24 46 66</span>
+            </div>
+            <ArrowUpRight size={18} className="contact-quick-arrow" />
+          </a>
+          <a href="mailto:paulworld2016@yahoo.com" className="contact-quick-card">
+            <div className="contact-quick-icon"><Mail size={22} /></div>
+            <div>
+              <strong>E-mail</strong>
+              <span>paulworld2016@yahoo.com</span>
+            </div>
+            <ArrowUpRight size={18} className="contact-quick-arrow" />
+          </a>
+        </div>
+      </section>
 
-          {formSubmitted ? (
-            <div className="form-success-alert animate-fade-in">
-              <h4 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--success)', marginBottom: '0.5rem' }}>Message transmis !</h4>
-              <p style={{ marginBottom: 0, fontSize: '0.9rem' }}>
-                Votre demande d'étude de prix ou d'information a été transmise à notre service administratif. Un consultant compétent se chargera de vous recontacter par e-mail ou téléphone sous 24h ouvrées.
+      <section className="container contact-main">
+        <div className="contact-layout">
+          <div className="contact-info-panel">
+            <div className="contact-info-card">
+              <h3>Nos coordonnées</h3>
+              <p className="contact-info-intro">
+                Passez à notre cabinet ou contactez nos chargés d'affaires par téléphone, WhatsApp ou e-mail.
               </p>
+
+              <div className="contact-details-list">
+                <div className="contact-detail-card">
+                  <div className="contact-detail-icon"><MapPin size={20} /></div>
+                  <div className="contact-detail-content">
+                    <h5>Adresse</h5>
+                    <p>Ange Raphael, Face Hôtel Le Sélect</p>
+                    <p>À côté de l'IUT de Douala</p>
+                    <p>BP 5257 Douala — Cameroun</p>
+                  </div>
+                </div>
+
+                <div className="contact-detail-card">
+                  <div className="contact-detail-icon"><Phone size={20} /></div>
+                  <div className="contact-detail-content">
+                    <h5>Téléphones</h5>
+                    <p><a href="tel:+237694244666">(+237) 694 24 46 66</a> (WhatsApp)</p>
+                    <p><a href="tel:+237652128663">(+237) 652 12 86 63</a></p>
+                  </div>
+                </div>
+
+                <div className="contact-detail-card">
+                  <div className="contact-detail-icon"><Mail size={20} /></div>
+                  <div className="contact-detail-content">
+                    <h5>Courriel</h5>
+                    <p><a href="mailto:paulworld2016@yahoo.com">paulworld2016@yahoo.com</a></p>
+                  </div>
+                </div>
+
+                <div className="contact-detail-card">
+                  <div className="contact-detail-icon"><Clock size={20} /></div>
+                  <div className="contact-detail-content">
+                    <h5>Horaires</h5>
+                    <p>Lun — Ven : 8h00 — 17h00</p>
+                    <p>Réponse sous 24h ouvrées</p>
+                  </div>
+                </div>
+              </div>
             </div>
-          ) : (
-            <form onSubmit={handleFormSubmit}>
-              <div className="form-group">
-                <label className="form-label" htmlFor="contact-name">Nom complet ou Nom de l'Entreprise *</label>
-                <input 
-                  type="text" 
-                  id="contact-name" 
-                  name="name" 
-                  className="form-control" 
-                  required
-                  value={formData.name}
-                  onChange={handleInputChange}
-                />
-              </div>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="contact-company">Votre Fonction / Secteur d'activité</label>
-                <input 
-                  type="text" 
-                  id="contact-company" 
-                  name="company" 
-                  className="form-control" 
-                  value={formData.company}
-                  onChange={handleInputChange}
-                  placeholder="Ex: Responsable RH, Gérant BTP..."
-                />
-              </div>
-
-              <div className="form-row">
-                <div className="form-group">
-                  <label className="form-label" htmlFor="contact-email">Adresse e-mail de contact *</label>
-                  <input 
-                    type="email" 
-                    id="contact-email" 
-                    name="email" 
-                    className="form-control" 
-                    required
-                    value={formData.email}
-                    onChange={handleInputChange}
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label" htmlFor="contact-phone">Téléphone (WhatsApp actif de préférence) *</label>
-                  <input 
-                    type="tel" 
-                    id="contact-phone" 
-                    name="phone" 
-                    className="form-control" 
-                    required
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    placeholder="Ex: 694 24 46 66"
-                  />
-                </div>
-              </div>
-
-              <div className="form-group">
-                <label className="form-label" htmlFor="contact-service">Prestation ciblée</label>
-                <select 
-                  id="contact-service" 
-                  name="service" 
-                  className="form-control"
-                  style={{ appearance: 'none', backgroundImage: 'url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23c5a880\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E%3Cpolyline points=\'6 9 12 15 18 9\'/%3E%3C/svg%3E")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 1rem center', backgroundSize: '1.25rem' }}
-                  value={formData.service}
-                  onChange={handleInputChange}
+            <div className="contact-map-card">
+              <div className="contact-map-placeholder">
+                <MapPin size={32} />
+                <p className="contact-map-title">PWP & RH — Douala</p>
+                <p className="contact-map-desc">Ange Raphael, face Hôtel Le Sélect, à proximité de l'IUT de Douala</p>
+                <a
+                  href="https://maps.google.com/?q=Hotel+Le+Select+Douala+Cameroun"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-text contact-map-link"
                 >
-                  <option value="Placement RH">Mise à disposition / Intérim RH</option>
-                  <option value="BTP / Forage">BTP & Forages d'eau potable</option>
-                  <option value="Electricite & Energie">Électricité industrielle & Solaire autonome</option>
-                  <option value="Formations Sage / SAP">Formations agréées Sage / SAP / DSF</option>
-                  <option value="Conseil fiscal">Conseil Fiscal et Administratif</option>
-                </select>
+                  Ouvrir dans Google Maps <ArrowUpRight size={14} />
+                </a>
               </div>
+            </div>
+          </div>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="contact-msg">Détaillez vos besoins *</label>
-                <textarea 
-                  id="contact-msg" 
-                  name="message" 
-                  className="form-control" 
-                  required
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  placeholder="Décrivez de manière précise votre besoin (nombre de profils d'intérim souhaités, volume d'un forage, modules Sage à installer...)"
-                ></textarea>
+          <div className="contact-form-panel">
+            <div className="contact-form-header">
+              <FileText size={24} />
+              <div>
+                <h3>Formulaire de demande</h3>
+                <p>Comptabilité, RH, BTP, électricité, logiciels ou conseil en gestion.</p>
               </div>
+            </div>
 
-              <button type="submit" className="btn-primary" style={{ width: '100%', marginTop: '1rem' }}>
-                Soumettre ma demande de Devis
-              </button>
-            </form>
-          )}
+            {formSubmitted ? (
+              <div className="form-success-alert animate-fade-in">
+                <h4>Message transmis !</h4>
+                <p>
+                  Votre demande a été transmise à notre service administratif. Un consultant vous recontactera par e-mail ou téléphone sous 24h ouvrées.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleFormSubmit} className="contact-form">
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-name">Nom complet ou entreprise *</label>
+                  <input type="text" id="contact-name" name="name" className="form-control" required value={formData.name} onChange={handleInputChange} />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-company">Fonction / secteur d'activité</label>
+                  <input type="text" id="contact-company" name="company" className="form-control" value={formData.company} onChange={handleInputChange} placeholder="Ex : Responsable RH, Gérant BTP…" />
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="contact-email">E-mail *</label>
+                    <input type="email" id="contact-email" name="email" className="form-control" required value={formData.email} onChange={handleInputChange} />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="contact-phone">Téléphone *</label>
+                    <input type="tel" id="contact-phone" name="phone" className="form-control" required value={formData.phone} onChange={handleInputChange} placeholder="Ex : 694 24 46 66" />
+                  </div>
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-service">Prestation souhaitée</label>
+                  <select id="contact-service" name="service" className="form-control form-control--select" value={formData.service} onChange={handleInputChange}>
+                    <option value="Placement RH">Mise à disposition de personnel</option>
+                    <option value="BTP">Bâtiments et Travaux Publics (BTP)</option>
+                    <option value="Electricite Plomberie">Électricité et plomberie</option>
+                    <option value="Comptabilite Fiscalite">Comptabilité et fiscalité</option>
+                    <option value="Logiciels">Installation & paramétrage logiciels (Sage, EBP, SAP)</option>
+                    <option value="Conseil gestion">Conseil en gestion d'entreprise</option>
+                  </select>
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-msg">Détaillez vos besoins *</label>
+                  <textarea id="contact-msg" name="message" className="form-control" required value={formData.message} onChange={handleInputChange} placeholder="Décrivez votre besoin : profils recherchés, volume de travaux, modules logiciels…"></textarea>
+                </div>
+
+                <button type="submit" className="btn-primary contact-submit">Envoyer ma demande</button>
+              </form>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
+
 
 /* ==========================================================================
    PAGE: MENTIONS LEGALES (LEGAL DISCLOSURE)
@@ -1337,7 +1207,7 @@ function MentionsLegalesPage() {
         <div className="legal-section">
           <h3>1. Présentation de la Structure</h3>
           <p>
-            Le présent site internet est édité par l’entreprise **Paul World Placement & Ressources Humaines (PWP & RH)**, cabinet de conseil, d’ingénierie et de formation continue agréé par l'État du Cameroun.
+            Le présent site internet est édité par Paul World Placement & Ressources Humaines (PWP & RH), cabinet de conseil, d’ingénierie et de formation continue agréé par l'État du Cameroun.
           </p>
           <div className="legal-grid">
             <div className="legal-info-box">
@@ -1348,19 +1218,13 @@ function MentionsLegalesPage() {
               <p><strong>Adresse Physique :</strong> Ange Raphael, Face Hôtel Le Sélect, Douala, Cameroun</p>
               <p><strong>Boîte Postale :</strong> BP 5257 Douala</p>
             </div>
-            <div className="legal-info-box" style={{ borderLeftColor: 'var(--primary)' }}>
-              <h4>Agrément Ministériel</h4>
-              <p><strong>Autorité de tutelle :</strong> Ministère de l'Emploi et de la Formation Professionnelle (MINEFOP)</p>
-              <p><strong>Numéro d’agrément :</strong> N° 319/MINEFOP</p>
-              <p><strong>Type :</strong> Établissement de Formation Professionnelle Continue habilité à délivrer des attestations certifiées.</p>
-            </div>
           </div>
         </div>
 
         <div className="legal-section">
           <h3>2. Propriété Intellectuelle</h3>
           <p>
-            Tous les textes, fiches descriptives des programmes de formation, photographies des chantiers techniques et éléments graphiques de cette vitrine sont protégés par les lois camerounaises et internationales sur la propriété intellectuelle. Toute extraction ou copie du contenu sans autorisation écrite de la direction générale est passible de sanctions pour contrefaçon.
+            Tous les textes, photographies des chantiers techniques et éléments graphiques de cette vitrine sont protégés par les lois camerounaises et internationales sur la propriété intellectuelle. Toute extraction ou copie du contenu sans autorisation écrite de la direction générale est passible de sanctions pour contrefaçon.
           </p>
         </div>
 
@@ -1381,9 +1245,9 @@ function MentionsLegalesPage() {
 
 function AnnouncementBar() {
   const announcements = [
-    { text: "Inscriptions ouvertes - Session pratique SAGE & SAP (SYSCOHADA Révisé) - Douala & Yaoundé", badge: "Formations" },
-    { text: "Recrutement urgent : Électricien Solaire / Groupes Électrogènes à Kribi (PAK)", badge: "Emplois" },
-    { text: "Certifications agréées MINEFOP sous le N° 319/MINEFOP - Éligible au FNE", badge: "Agrément" }
+    { text: "Mise à disposition de personnel qualifié — Douala, Yaoundé & Kribi", badge: "RH" },
+    { text: "BTP, électricité et plomberie pour vos chantiers", badge: "Technique" },
+    { text: "Comptabilité, fiscalité et logiciels Sage, EBP & SAP", badge: "Gestion" }
   ];
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -1416,12 +1280,18 @@ function TestimonialSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
+    if (TESTIMONIALS_DATA.length === 0) return;
+
     const timer = setInterval(() => {
       setActiveIndex(prev => (prev + 1) % TESTIMONIALS_DATA.length);
     }, 8500);
 
     return () => clearInterval(timer);
   }, []);
+
+  if (TESTIMONIALS_DATA.length === 0) {
+    return null;
+  }
 
   return (
     <section className="testimonials-section">
@@ -1453,16 +1323,12 @@ function Footer({ navigateTo }) {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
-        <div className="footer-info-col" style={{ textAlign: 'left' }}>
-          <div className="logo-wrapper" style={{ color: '#ffffff' }}>
-            <div className="logo-icon" style={{ borderColor: 'var(--accent)', color: '#ffffff' }}>P</div>
-            <div className="logo-text">
-              <span className="logo-title" style={{ color: '#ffffff' }}>PWP & RH</span>
-              <span className="logo-subtitle" style={{ color: 'rgba(255,255,255,0.6)' }}>Cameroun — Douala & Yaoundé</span>
-            </div>
+        <div className="footer-info-col">
+          <div className="footer-brand" onClick={() => navigateTo('accueil')} role="button" tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && navigateTo('accueil')}>
+            <SiteLogo variant="footer" />
           </div>
-          <p>
-            Cabinet multisectoriel de référence au Cameroun depuis 2016. Expertise agréée en recrutement, intérim (CNPS/DIPE), chantiers BTP, forages d'eau, électricité autonome et formations logicielles certifiées (N° 319/MINEFOP).
+          <p className="footer-brand-desc">
+            Société camerounaise depuis 2016. Placement de personnel, BTP, électricité, plomberie, comptabilité et logiciels de gestion.
           </p>
         </div>
 
@@ -1472,8 +1338,6 @@ function Footer({ navigateTo }) {
             <li><span style={{ cursor: 'pointer' }} onClick={() => navigateTo('accueil')}>Accueil</span></li>
             <li><span style={{ cursor: 'pointer' }} onClick={() => navigateTo('a-propos')}>À Propos</span></li>
             <li><span style={{ cursor: 'pointer' }} onClick={() => navigateTo('services')}>Nos Services B2B</span></li>
-            <li><span style={{ cursor: 'pointer' }} onClick={() => navigateTo('formations')}>Formations Sage & SAP</span></li>
-            <li><span style={{ cursor: 'pointer' }} onClick={() => navigateTo('realisations')}>Projets Réalisés</span></li>
           </ul>
         </div>
 
@@ -1506,7 +1370,7 @@ function Footer({ navigateTo }) {
 
       <div className="container footer-bottom">
         <span>© 2016 Paul World Placement & Ressources Humaines (PWP & RH). Tous droits réservés.</span>
-        <span>Enregistré sous le RCCM RC/DLA/2016/B/2519 — Agrément MINEFOP N° 319</span>
+        <span>Enregistré sous le RCCM RC/DLA/2016/B/2519</span>
       </div>
     </footer>
   );
